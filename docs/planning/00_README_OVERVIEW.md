@@ -4,7 +4,7 @@
 > **Course:** Design Project-I (SWE 4506), IUT CSE — Team 11  
 > **Supervisor:** Dr. Mohayeminul Islam  
 > **Repository:** https://github.com/EarthBoundBroccoli/Depixa.git  
-> **Planning Date:** November 29, 2026
+> **Last Updated:** December 3, 2026
 
 ---
 
@@ -12,7 +12,10 @@
 
 | File | What It Covers | Who Should Read It |
 | :--- | :--- | :--- |
-| [00_README_OVERVIEW.md](./00_README_OVERVIEW.md) | Big picture, how the 3 PDFs fit together, and the core idea | Whole team (5 min) |
+| [SINGLE_SOURCE_OF_TRUTH.md](../../SINGLE_SOURCE_OF_TRUTH.md) | **Master locked context** for Gemini Web, teammates, and coding agents | **Start here for AI/Team sync** |
+| [06_PROJECT_WALKTHROUGH_AND_GUIDE.md](./06_PROJECT_WALKTHROUGH_AND_GUIDE.md) | **Plain-English Step 1→10 guide**, glossary, work split & timeline | **Best human read!** Whole team |
+| [07_PAPER_ANALYSIS_PLAIN_ENGLISH.md](./07_PAPER_ANALYSIS_PLAIN_ENGLISH.md) | **Plain-English breakdown of all 4 PDFs** (MEMRES, FSE-2026, Repo2Run, Deprecated APIs / `PCBench-D`): how they work, numbers, gaps & viva answers | Whole team (before supervisor/viva) |
+| [00_README_OVERVIEW.md](./00_README_OVERVIEW.md) | Big picture, how the proposal & papers fit together, and the core idea | Whole team (5 min) |
 | [01_HIGH_LEVEL_CAPABILITIES.md](./01_HIGH_LEVEL_CAPABILITIES.md) | Plain-English list of *every* dependency problem & feature, ranked by difficulty | Whole team (10 min) |
 | [02_PATHS_AND_RECOMMENDATION.md](./02_PATHS_AND_RECOMMENDATION.md) | 3 concrete paths (Safe vs. Recommended vs. Heavy), team role split, and Semester-2 paper angle | Whole team + Supervisor |
 | [03_ROADMAP_AND_FALLBACKS.md](./03_ROADMAP_AND_FALLBACKS.md) | Flexible 7–8 week milestone plan + built-in slippage buffers + emergency cut-lines | Whole team (weekly check-in) |
@@ -32,30 +35,27 @@
 
 ---
 
-## 3. How Your 3 PDFs Fit Together (Plain-English Summary)
+## 3. How Your Proposal & 4 Research Papers Fit Together
 
-### Document 1: Your Signed Project Proposal (`Team_11_DP_01_Project_Proposal-signed.pdf`)
-- **What it locks in:** A Windows desktop app (`React + TypeScript + Tailwind` UI inside `pywebview`, backed by a `Python` engine using `ast`, `tomllib`, `packaging`, `git`, and `uv`).
+### Proposal: `docs/reports/Team_11_DP_01_Project_Proposal-signed.pdf`
+- **What it locks in:** A Windows 10/11 desktop app (`React + TypeScript + Tailwind` UI inside `pywebview`, backed by a Python 3.11+ engine using `ast`, `tomllib`, `packaging`, `git`, and `uv`).
 - **Important guardrails already approved by your supervisor:**
   - Python packages only (no Node/Java/C++/OS-level servers).
-  - Public GitHub repos only; no automatic execution of arbitrary repo code.
+  - Public GitHub repos / local Python folders; no automatic execution of arbitrary repo code.
   - **AI/LLM is NOT required** for core functionality (listed as optional future work).
   - **Human-in-the-loop approval** before installing anything.
 
-### Document 2: Primary Research Paper (`MEMRES_3803437.3808242.pdf`, FSE '26)
-- **Why this paper is a goldmine for you:** Before MEMRES, tools like **PLLM** threw an LLM at every broken Python file. PLLM took **2–3 minutes per snippet** and **still failed 45% of the time** (only 54.7% pass rate).
-- **MEMRES's big discovery:** Most dependency failures are **NOT** "AI reasoning" problems — they are **predictable, rule-based problems**:
-  - **~33%** were just **Python 2 code** being run on Python 3 (`SyntaxError`),
-  - **~30%** were **known name mismatches** (`cv2` vs `opencv-python`, `PIL` vs `Pillow`),
-  - **~20%** were **known version mismatches** fixable with lookup tables.
-- **MEMRES's solution:** A **Confidence Cascade** — run fast, deterministic rules first (Knowledge Base → Semantic code usage check → Python version check → Compatibility maps/heuristics) and **only call an LLM as the absolute last resort**. Result: **68% of all successes needed ZERO LLM calls**, median time dropped from ~150s to **15.2s**, and success jumped from **54.7% → 86.6%** on HG2.9K.
-- **Bonus:** MEMRES's code & knowledge base are publicly linked in the paper (`https://github.com/chisngyen/fse-aiware-python-dependencies.git`).
+### Paper 1: `docs/papers/MEMRES_3803437.3808242.pdf` (*FSE Companion '26*)
+- **Why it matters:** Proved that blind LLM guessing (`PLLM`, 54.7% pass rate, ~120–180s) fails mostly on deterministic issues (~33% Py2 under Py3, ~30% import name mismatches, ~20% known version mismatches). Its deterministic-first **Confidence Cascade** hit **86.6%** on `HG2.9K` in **15.2s** median, with **68%** of successes needing zero LLM calls.
 
-### Document 3: Competition Overview Paper (`3803437.3808243.pdf`, FSE-AIware Competition '26)
-- **Why this paper matters for your grade & future paper:**
-  - It validates MEMRES independently on a fresh 250-snippet benchmark (from **4,669 newly scraped GitHub Gists**, 2018–2026): **MEMRES hit 90.40%** in **7.76s median**, beating SMT-LLM (85.60%, 35.25s) and PLLM (56.80%, 204.03s).
-  - It gives you **free public datasets & baselines** (`HG2.9K`, the 250-gist competition set, `gist-peeler`, and baseline scripts at `https://github.com/checkdgt/fse-aiware-python-dependencies`).
-  - **Crucial research takeaway (Section 4):** The authors explicitly highlight that **quickly identifying unsolvable cases ("fail fast")** is one of the most important open research challenges — stopping wasted retries when packages don't exist (`pymol`, `telethon`), are OS-locked, or have impossible conflicts.
+### Paper 2: `docs/papers/FSE_dataset_3803437.3808243.pdf` (*FSE-AIware Competition '26*)
+- **Why it matters:** Gives free public datasets (`HG2.9K` + 250-gist test set from 4,669 scraped gists) and proves **detecting unsolvable cases early ("fail fast")** saves huge wasted time.
+
+### Paper 3: `docs/papers/NeurIPS-2025-repo2run-...pdf` (*NeurIPS '25*)
+- **Why it matters:** Proves simple AST tools (`pipreqs`) get only **6.0%** on 420 real GitHub repos (63.1% fail on version conflicts), while Repo2Run hits **86.0%** but takes **~29 min/repo** with Docker + paid `GPT-4o`. Depixa fills the middle gap: fast static rules + full-repo awareness on Windows.
+
+### Paper 4: `docs/papers/depriciated_API_replacement_2609.32618v1.pdf` (*arXiv Sep '26*)
+- **Why it matters:** Releases **`PCBench-D`** (830 verified deprecated-API mappings across 33 top libraries with exact runtime failure versions `$F$`)—directly powering Depixa's Breaking-API constraint rules! *(See [07_PAPER_ANALYSIS_PLAIN_ENGLISH.md](./07_PAPER_ANALYSIS_PLAIN_ENGLISH.md) for the full plain-English breakdown.)*
 
 ---
 

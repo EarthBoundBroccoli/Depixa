@@ -46,7 +46,7 @@ Your supervisor pointed out the **exact 3 missing pieces** that turn Depixa from
   - Normal `uv` / `pip` blindly installs the **newest** version unless told otherwise—breaking the repo!
 - **How Depixa solves this (Two-Layer Design = Fast + Publishable):**
   1. **Layer A — Curated Breaking-API Rule Base (Guaranteed in 7–8 weeks):**
-     - A structured KB mapping `(package, API_symbol_or_kwarg)` → `version_constraint` for the top ~15–20 most error-prone Python libraries (`numpy`, `pandas`, `scikit-learn`, `scipy`, `matplotlib`, `pydantic`, `tensorflow`, `torch`, `networkx`, `pillow`, `sqlalchemy`, `fastapi`).
+     - A structured KB mapping `(package, API_symbol_or_kwarg)` → `version_constraint` for heavily-breaking Python libraries (grounded in **`PCBench-D`**'s 830 verified mappings across 33 top libraries such as `numpy`, `pandas`, `scikit-learn`, `scipy`, `matplotlib`, `pydantic`, `tensorflow`, `torch`, `networkx`, `pillow`, `sqlalchemy`, `fastapi`).
      - Depixa converts code-usage findings directly into **version constraints** (e.g., *"Detected `df.append()` in `train.py:42` → adding constraint `pandas<2.0`"*), feeds them to `uv`, and **explains to the user why** an older version was chosen!
   2. **Layer B — Static Wheel / `.pyi` Stub Signature Verifier (Research Differentiator!):**
      - Instead of manually writing rules for everything, when `uv` proposes a version (say `scikit-learn==1.5.2`), Depixa can download *just the wheel/stub metadata* (`.py` / `.pyi` files inside the `.whl`, **no code execution!**), parse the library's `def` / `class` signatures with `ast`, and verify whether the repo's extracted API calls + keyword arguments actually exist in that version!

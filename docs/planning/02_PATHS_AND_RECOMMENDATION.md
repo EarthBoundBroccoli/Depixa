@@ -42,7 +42,7 @@ This path keeps the **exact Windows desktop UX** you promised in your proposal, 
      - **Resolution / Identification Rate** (and % solved *without* any LLM),
      - **Median & P90 Time**,
      - **Fail-Fast Accuracy** on unsolvable cases.
-   - **Dataset 2 (Your Unique Repo Contribution):** Curate **15–20 real public GitHub Python repositories** (some missing dependencies, some with version conflicts, some clean, some unsolvable) and evaluate end-to-end Windows setup success.
+   - **Dataset 2 (Your Unique Repo Contribution):** Curate **15 real public GitHub Python repositories** (missing dependencies, breaking API updates, implicit libraries, version conflicts, and unsolvable cases—drawing from Repo2Run / real repos) and evaluate end-to-end Windows setup success.
    - **Why this impresses a supervisor:** You walk into your defense with **charts, ablation numbers** (e.g., "Basic `ast` alone vs. `ast + ErrorPatternKB + Semantic Hints + Cascade`"), and **honest failure root-cause percentages** — matching the exact style of the FSE 2026 papers!
 
 ---
@@ -60,9 +60,9 @@ Keeping the Python engine cleanly separated from the UI (as your proposal specif
 
 | Member Role | Owns | Key Deliverables |
 | :--- | :--- | :--- |
-| **Member 1: Core Static Engine & Cascade** | Repo cloning, AST scanner, stdlib/local filter, `ErrorPatternKB`, Semantic hints, Py2/3 & Unfixability detector | Clean Python package (`depixa_core/`) with unit tests (`pytest`) |
-| **Member 2: Resolver, Env Setup & Benchmark** | Manifest parser (`requirements.txt`, `pyproject.toml`), `uv` integration (resolve/venv/install/`uv pip check`), Evaluation scripts on FSE-2026 dataset & GitHub repos | `uv` adapter, verification module, benchmark CSVs/charts for report |
-| **Member 3: Desktop UI & Packaging** | `React + TypeScript + Tailwind` screens, `pywebview` bridge, Review/Approval table, Progress/Logs view, PyInstaller + Inno Setup Windows packaging | Polished desktop GUI + installable `.exe` / demo flow |
+| **Member 1: Static Engine & Codebase Analysis** | `depixa_core/ingest` + `depixa_core/analyzer` (Git cloning, AST scanner, stdlib/local filter, codebase-wide API call-site tracker, implicit rules, Py2/3 & unfixability classifier) | Emits clean `AnalysisResult` JSON + `pytest` unit tests |
+| **Member 2: Manifests, Cascade Resolver & Benchmark** | `depixa_core/manifests` + `depixa_core/resolver` + `depixa_core/env` + `benchmarks/` (TOML/requirements parsers, `ErrorPatternKB` + `PCBench-D` breaking-API rules, `uv` resolve/venv/install/`uv pip check`, FSE-2026 & GitHub eval) | `uv` adapter, `ResolutionPlan`/`InstallReport`, benchmark CSVs/charts |
+| **Member 3: Desktop UI & Windows Packaging** | `app/` + `ui/` (`React + TypeScript + Tailwind` screens, `pywebview` JSON bridge, Review/Approval table with `file:line` evidence, Progress/Logs view, PyInstaller + Inno Setup Windows packaging) | Polished Windows desktop GUI + installable `.exe` / demo flow |
 
 *(Tip: Rotate or pair up during Week 6–7 integration and Week 8 report/slides so everyone understands the whole system for the viva!)*
 
