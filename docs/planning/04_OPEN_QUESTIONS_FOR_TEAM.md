@@ -11,11 +11,11 @@ Spend 30–45 minutes answering these with your 2 teammates (**Rakibur** and **S
 
 ---
 
-## 2. Assign Clear Ownership (3 Members)
-Decide who takes each track (from [02_PATHS_AND_RECOMMENDATION.md](./02_PATHS_AND_RECOMMENDATION.md)):
-- [ ] **Owner 1 — Static Analysis & Cascade Brain:** ____________________
-- [ ] **Owner 2 — Manifests, `uv` Resolver & Benchmark Evaluation:** ____________________
-- [ ] **Owner 3 — React + Tailwind + `pywebview` Desktop UI & Packaging:** ____________________
+## 2. Assign Clear Ownership (3 Members — Confirmed)
+Role mapping (from [02_PATHS_AND_RECOMMENDATION.md](./02_PATHS_AND_RECOMMENDATION.md)):
+- [x] **Member 1 — Static Analysis & Ingestion (`depixa_core/ingest`, `depixa_core/analyzer`):** Rakibur Rahman Ananta (`Rakib`)
+- [x] **Member 2 — Core Engine: Manifests, `uv` Resolver, Env & Benchmarks (`depixa_core/manifests`, `resolver`, `env`, `benchmarks`):** S. M. Raiyan Al Arafat (`Raiyan`)
+- [x] **Member 3 — Desktop UI & Windows Packaging (`app`, `ui`):** Shudipto Sarwar (`Shudipto`)
 
 ---
 

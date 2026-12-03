@@ -13,7 +13,7 @@
 | :--- | :--- |
 | **Project Name** | **Depixa** — *Automated Dependency Detection, Resolution & Environment Setup Desktop Application* |
 | **Course & Institution** | Design Project-I (`SWE 4506`), Dept. of CSE, Islamic University of Technology (IUT) |
-| **Team 11** | Rakibur Rahman Ananta (`230042128`), S. M. Raiyan Al Arafat (`230042134`), Shudipto Sarwar (`230042142`) |
+| **Team 11** | **Member 1:** Rakibur Rahman Ananta (`230042128`) · **Member 2:** S. M. Raiyan Al Arafat (`230042134`) · **Member 3:** Shudipto Sarwar (`230042142`) |
 | **Supervisor** | Dr. Mohayeminul Islam (Assistant Professor, Dept. of CSE, IUT) |
 | **GitHub Repo** | `https://github.com/EarthBoundBroccoli/Depixa.git` |
 | **Host Python Requirement** | **Python 3.11+** to run Depixa itself (guarantees built-in `tomllib` and `sys.stdlib_module_names`). Depixa can provision target project environments for other Python versions via `uv`. |

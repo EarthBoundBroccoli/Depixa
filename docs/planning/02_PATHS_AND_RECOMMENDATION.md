@@ -56,7 +56,7 @@ This path keeps the **exact Windows desktop UX** you promised in your proposal, 
 
 ## Suggested 3-Person Team Split (For Path B)
 
-Keeping the Python engine cleanly separated from the UI (as your proposal specifies) lets all 3 members work in parallel with minimal merge conflicts:
+Keeping the Python engine cleanly separated from the UI (as your proposal specifies) lets all 3 members work in parallel with minimal merge conflicts (**Member 1:** Rakib · **Member 2:** Raiyan · **Member 3:** Shudipto):
 
 | Member Role | Owns | Key Deliverables |
 | :--- | :--- | :--- |

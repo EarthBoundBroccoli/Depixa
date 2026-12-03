@@ -117,7 +117,7 @@ Imagine a user opens **Depixa**, pastes a GitHub link (or picks a local folder),
 
 ## 4. Work Distribution (3 Team Members)
 
-Keeping the Python brain (`depixa_core/`) completely separate from the UI (`ui/`) lets all 3 members work in parallel—including your macOS teammate!
+Keeping the Python brain (`depixa_core/`) completely separate from the UI (`ui/`) lets all 3 members work in parallel—including your macOS teammate (**Member 1:** Rakib · **Member 2:** Raiyan · **Member 3:** Shudipto):
 
 | Member | Owns | Plain-English Responsibilities |
 | :--- | :--- | :--- |

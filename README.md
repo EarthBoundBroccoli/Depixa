@@ -97,7 +97,7 @@ Depixa/
 └── benchmarks/                 # 📊 FSE-2026 snippet & GitHub repo evaluation scripts
 ```
 
-*(Note: Source directories `depixa_core/`, `app/`, `ui/`, `tests/`, and `benchmarks/` will be scaffolded starting Week 1; current repo contains locked planning specifications and reference literature.)*
+*(Note: The folder layout above is scaffolded with ownership `README.md` guides; implementation modules will be filled starting Week 1.)*
 
 ---
 
@@ -126,10 +126,10 @@ Depixa/
 
 ## 👥 Team 11 — IUT CSE (`SWE 4506`)
 
-| Member | Student ID | Primary Ownership |
-| :--- | :---: | :--- |
-| **Rakibur Rahman Ananta** | `230042128` | *Core Engine / Static Analysis / UI (TBD)* |
-| **S. M. Raiyan Al Arafat** | `230042134` | *Core Engine / Static Analysis / UI (TBD)* |
-| **Shudipto Sarwar** | `230042142` | *Core Engine / Static Analysis / UI (TBD)* |
+| Role | Member | Student ID | Primary Ownership |
+| :--- | :--- | :---: | :--- |
+| **Member 1** | **Rakibur Rahman Ananta** | `230042128` | Static Analysis & Ingestion (`depixa_core/ingest`, `depixa_core/analyzer`) |
+| **Member 2** | **S. M. Raiyan Al Arafat** | `230042134` | Core Resolver, Manifests, `uv` Env & Benchmarks (`depixa_core/manifests`, `resolver`, `env`, `benchmarks`) |
+| **Member 3** | **Shudipto Sarwar** | `230042142` | Desktop UI & Windows Packaging (`app`, `ui`) |
 
 **Academic Supervisor:** **Dr. Mohayeminul Islam** — *Assistant Professor, Department of CSE, Islamic University of Technology (IUT)*
