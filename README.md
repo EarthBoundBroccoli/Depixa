@@ -128,8 +128,8 @@ Depixa/
 
 | Member | Student ID | Primary Ownership |
 | :--- | :---: | :--- |
-| **Rakibur Rahman Ananta** | `230042128` | *Core Engine / Static Analysis / UI (TBD in Week 1)* |
-| **S. M. Raiyan Al Arafat** | `230042134` | *Core Engine / Static Analysis / UI (TBD in Week 1)* |
-| **Shudipto Sarwar** | `230042142` | *Core Engine / Static Analysis / UI (TBD in Week 1)* |
+| **Rakibur Rahman Ananta** | `230042128` | *Core Engine / Static Analysis / UI (TBD)* |
+| **S. M. Raiyan Al Arafat** | `230042134` | *Core Engine / Static Analysis / UI (TBD)* |
+| **Shudipto Sarwar** | `230042142` | *Core Engine / Static Analysis / UI (TBD)* |
 
 **Academic Supervisor:** **Dr. Mohayeminul Islam** — *Assistant Professor, Department of CSE, Islamic University of Technology (IUT)*
