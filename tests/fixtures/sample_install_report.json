@@ -1,0 +1,34 @@
+{
+  "repo_path": "C:/Projects/cool-ml-app",
+  "venv_path": "C:/Projects/cool-ml-app/.venv",
+  "success": true,
+  "python_version": "3.11.9",
+  "installed_packages": [
+    {
+      "name": "requests",
+      "version": "2.32.3"
+    },
+    {
+      "name": "opencv-python",
+      "version": "4.10.0.84"
+    },
+    {
+      "name": "pandas",
+      "version": "1.5.3"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5"
+    }
+  ],
+  "pip_check_passed": true,
+  "pip_check_output": "All installed packages are compatible",
+  "logs": [
+    "Creating virtual environment at C:/Projects/cool-ml-app/.venv",
+    "Resolved 12 packages in 420ms",
+    "Installed 12 packages in 2.1s",
+    "uv pip check: All installed packages are compatible"
+  ],
+  "failed_step": null,
+  "error_message": null
+}
