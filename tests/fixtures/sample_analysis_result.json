@@ -1,0 +1,74 @@
+{
+  "repo_path": "C:/Projects/cool-ml-app",
+  "repo_url": "https://github.com/example/cool-ml-app",
+  "manifests_found": [
+    "requirements.txt"
+  ],
+  "external_imports": [
+    {
+      "module_name": "requests",
+      "imported_symbols": [],
+      "locations": [
+        {
+          "file": "train.py",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "module_name": "cv2",
+      "imported_symbols": [],
+      "locations": [
+        {
+          "file": "train.py",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "module_name": "pandas",
+      "imported_symbols": [],
+      "locations": [
+        {
+          "file": "train.py",
+          "line": 3
+        }
+      ]
+    }
+  ],
+  "call_sites": [
+    {
+      "library": "pandas",
+      "symbol_or_method": "DataFrame.append",
+      "arg_count": 1,
+      "kwarg_names": [
+        "ignore_index"
+      ],
+      "location": {
+        "file": "train.py",
+        "line": 15
+      }
+    }
+  ],
+  "implicit_candidates": [
+    {
+      "package_name": "openpyxl",
+      "trigger_pattern": "pd.read_excel",
+      "reason": "pandas.read_excel() requires openpyxl at runtime for .xlsx files.",
+      "location": {
+        "file": "train.py",
+        "line": 12
+      }
+    }
+  ],
+  "python_signals": {
+    "detected_major": 3,
+    "py2_indicators": [],
+    "py3_indicators": [
+      "f-string in train.py:20"
+    ],
+    "syntax_errors": []
+  },
+  "unfixable_flags": [],
+  "warnings": []
+}
